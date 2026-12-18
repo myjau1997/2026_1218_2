@@ -1,118 +1,351 @@
- /* ========== Reset ========== */
-    *,
-    *::before,
-    *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+/* ========== 기본 초기화 ========== */
 
-    ul,
-    ol,
-    li {
-      list-style: none;
-    }
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      font-family: "맑은 고딕";
-      color: #000;
-    }
+ul,
+ol,
+li {
+  list-style: none;
+}
 
-    a {
-      text-decoration: none;
-    }
+body {
+  font-family: "Pretendard", "Noto Sans KR", "맑은 고딕", sans-serif;
+  color: #1c1e1a;
+  background-color: #fff;
+  letter-spacing: -0.03em;
+}
 
-    /* ========== Layout 공통 컨테이너 ========== */
-    .container {
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      align-content: center;
-      justify-content: space-between;
-    }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-    /* ========== Header ========== */
-    header {
-      min-height: 150px;
-      /* 데모용 고정 높이 */
-      align-items: center;
-
-    }
+button,
+select {
+  background-color: #fff;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
 
 
-    /* ========== Main ========== */
-    main {
-      min-height: 600px;
-      /* 나중에 콘텐츠 늘어남 */
-    }
+/* ========== 전체 레이아웃 ========== */
 
-    .section-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-content: center;
-      gap: 15px;
-      margin: 30px 0px;
-    }
+.container {
+  width: calc(100% - 40px);
+  max-width: 1140px;
+  margin: 64px auto 80px;
+}
 
-    .banchan {
-      width: 100%;
-      min-height: 1000px;
-    }
 
-    div>h3 {
-      width: 100%;
-      font-size: 27px;
-      text-align: center;
-      line-height: 30px;
-    }
+/* ========== 김치 제목 ========== */
 
-    div>p {
-      width: 100%;
-      font-size: 17px;
-      text-align: center;
-      color: #666;
-      margin-bottom: 25px;
-    }
+h1 {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 36px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #333;
+}
 
-    .product-card {
-      width: 280px;
-      height: 395px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
 
-    }
+/* ========== 상단 필터 영역 ========== */
 
-    .product-card>img,
-    .md-card>img {
-      width: 100%;
-      margin: 0 0 15px 0;
-    }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 62px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #41483f;
+}
 
-    .product-card>h4,
-    .md-card>h4 {
-      font-size: 17px;
-      color: #000
-    }
+.filters span {
+  font-size: 13px;
+  color: #858b80;
+  margin-right: 3px;
+}
 
-    .product-card>p,
-    .md-card>p {
-      font-size: 14px;
-      color: #666;
-      text-align: left;
-    }
+.filters small {
+  font-size: 13px;
+  color: #858b80;
+}
 
-    .product-card>h5,
-    .md-card>h5 {
-      font-size: 17px;
-      color: #000;
-    }
+.filters button,
+.filters select {
+  height: 38px;
+  padding: 0 15px;
+  border: 1px solid #ddd;
+  border-radius: 24px;
+  background-color: #fff;
+  white-space: nowrap;
+}
 
-    .md-card {
-      width: 280px;
-      height: 515px;
-    }
+.filters button:hover {
+  background-color: #f1f6ef;
+  border-color: #617b62;
+}
+
+.filters i {
+  width: 1px;
+  height: 20px;
+  background-color: #ddd;
+  margin: 0 3px;
+}
+
+.filters select {
+  width: 114px;
+}
+
+
+/* ========== 상품 개수 및 정렬 영역 ========== */
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #696d66;
+  font-size: 14px;
+  line-height: 24px;
+  margin-bottom: 22px;
+}
+
+.toolbar strong {
+  color: #181a15;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#sort {
+  display: flex;
+  align-items: center;
+}
+
+#sort button {
+  font-size: 14px;
+  color: #696d66;
+  white-space: nowrap;
+}
+
+#sort button + button::before {
+  content: "";
+  display: inline-block;
+  height: 12px;
+  border-left: 1px solid #ddd;
+  margin: 0 12px;
+}
+
+#sort button:first-child {
+  color: #34563d;
+  font-weight: 700;
+}
+
+#sort button:hover {
+  color: #34563d;
+  font-weight: 700;
+}
+
+
+/* ========== 상품 목록 4열 배치 ========== */
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 20px;
+  row-gap: 38px;
+  width: 100%;
+}
+
+
+/* ========== 상품 카드 ========== */
+
+.product-card {
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+}
+
+
+/* ========== 상품 이미지 영역 ========== */
+
+.photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #edeae2;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ========== 상품명 ========== */
+
+.product-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c1e1a;
+  line-height: 26px;
+  margin: 11px 0 3px;
+  text-align: left;
+}
+
+
+/* ========== 상품 가격 ========== */
+
+.price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1c1e1a;
+  line-height: 28px;
+  text-align: left;
+}
+
+
+/* ========== 할인율 ========== */
+
+.price b {
+  font-size: 16px;
+  font-weight: 700;
+  color: #d9382c;
+  margin-right: 2px;
+  line-height: 1;
+}
+
+
+/* ========== 할인 전 가격 ========== */
+
+.price del {
+  font-size: 13px;
+  font-weight: 600;
+  color: #777;
+  margin-left: 3px;
+  line-height: 1;
+}
+
+
+/* ========== 이미지 좌측 상단 할인 배지 ========== */
+
+.badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: #d9382c;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 0 0 9px 0;
+}
+
+
+/* ========== 장바구니 버튼 ========== */
+
+.cart {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+
+/* ========== 장바구니 아이콘 ========== */
+
+.cart::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2335583e' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M2 3h3l3 13h11l2.5-9H6'/%3E%3Ccircle cx='10' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.cart:hover {
+  background-color: #f5f5f5;
+}
+
+
+/* ========== 태블릿 및 모바일 반응형 ========== */
+
+@media (max-width: 850px) {
+
+  .container {
+    margin-top: 30px;
+  }
+
+  .section-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 14px;
+    row-gap: 26px;
+  }
+
+  .filters {
+    margin-bottom: 30px;
+  }
+
+  .toolbar {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  #sort button {
+    font-size: 12px;
+  }
+
+  #sort button + button::before {
+    margin: 0 6px;
+  }
+
+  .product-card h2 {
+    font-size: 16px;
+  }
+
+  .price {
+    font-size: 16px;
+  }
+
+  .price b {
+    font-size: 14px;
+  }
+
+  .price del {
+    font-size: 11px;
+  }
+
+  .cart {
+    width: 36px;
+    height: 36px;
+    right: 6px;
+    bottom: 6px;
+  }
+
+}

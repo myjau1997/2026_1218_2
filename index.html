@@ -2,181 +2,126 @@
 <html lang="ko">
 
 <head>
-  <meta charset="UTF-8" />
-  <title>집반찬</title>
-  <style>
-    /* ========== Reset ========== */
-    *,
-    *::before,
-    *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    ul,
-    ol,
-    li {
-      list-style: none;
-    }
-
-    body {
-      font-family: "맑은 고딕";
-      color: #000;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    /* ========== Layout 공통 컨테이너 ========== */
-    .container {
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      align-content: center;
-      justify-content: space-between;
-    }
-
-    /* ========== Header ========== */
-    header {
-      min-height: 150px;
-      /* 데모용 고정 높이 */
-      align-items: center;
-
-    }
-
-
-    /* ========== Main ========== */
-    main {
-      min-height: 600px;
-      /* 나중에 콘텐츠 늘어남 */
-    }
-
-    .section-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-content: center;
-      gap: 15px;
-      margin: 30px 0px;
-    }
-
-    .banchan {
-      width: 100%;
-      min-height: 1000px;
-    }
-
-    div>h3 {
-      width: 100%;
-      font-size: 27px;
-      text-align: center;
-      line-height: 30px;
-    }
-
-    div>p {
-      width: 100%;
-      font-size: 17px;
-      text-align: center;
-      color: #666;
-      margin-bottom: 25px;
-    }
-
-    .product-card {
-      width: 280px;
-      height: 395px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-
-    }
-
-    .product-card>img,
-    .md-card>img {
-      width: 100%;
-      margin: 0 0 15px 0;
-    }
-
-    .product-card>h4,
-    .md-card>h4 {
-      font-size: 17px;
-      color: #000
-    }
-
-    .product-card>p,
-    .md-card>p {
-      font-size: 14px;
-      color: #666;
-      text-align: left;
-    }
-
-    .product-card>h5,
-    .md-card>h5 {
-      font-size: 17px;
-      color: #000;
-    }
-
-    .md-card {
-      width: 280px;
-      height: 515px;
-    }
-
-
-
-  </style>
-
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김치 | 집반찬</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-
-
   <main class="container">
-    <div class="banchan section-grid">
-      <h3>부담없는 알뜰 반찬</h3>
-      <p>착한 가격으로 챙기는 든든 한 끼</p>
 
-      <!-- 여기 안에 JS로 카드들이 채워짐 -->
-      <!-- <a href="#">
-        <div class="product-card">
-          <img src="img/01_banchan/banchan1.jpg" alt="">
-          <h4>무나물</h4>
-          <p>푹 익혀서 먹기 편해요</p>
-          <h5>2800원</h5>
-        </div>
-      </a> -->
+    <h1>김치</h1>
 
     
 
+    <!-- 상품 개수 및 정렬 -->
+    <div class="toolbar">
+      <span>총 <strong>8</strong>개</span>
 
+      <div id="sort">
+        <button aria-pressed="true">관련도순</button>
+        <button>낮은 공급가</button>
+        <button>높은 공급가</button>
+        <button>생활재명</button>
+      </div>
     </div>
 
+    <!-- 상품 목록 -->
+    <section class="banchan section-grid">
+
+      <!-- 상품 1 -->
+      <article class="product-card">
+        <div class="photo">
+          <img src="img/01_banchan/banchan1.jpg" alt="포기김치">
+          <button class="cart" aria-label="장바구니"></button>
+        </div>
+        <h2>포기김치(유기농/2kg)</h2>
+        <div class="price">21,600원</div>
+      </article>
+
+      <!-- 상품 2 -->
+      <article class="product-card">
+        <div class="photo">
+          <img src="img/01_banchan/banchan2.jpg" alt="포기김치">
+          <button class="cart" aria-label="장바구니"></button>
+        </div>
+        <h2>포기김치(2kg)</h2>
+        <div class="price">16,500원</div>
+      </article>
+
+      <!-- 상품 3 -->
+      <article class="product-card">
+        <div class="photo">
+          <img src="img/01_banchan/banchan3.jpg" alt="포기김치">
+          <span class="badge">10%</span>
+          <button class="cart" aria-label="장바구니"></button>
+        </div>
+        <h2>포기김치(5kg)</h2>
+        <div class="price">
+          <b>10%</b> 34,500원
+          <del>38,300원</del>
+        </div>
+      </article>
+
+      <!-- 상품 4 -->
+      <article class="product-card">
+        <div class="photo">
+          <img src="img/01_banchan/banchan4.jpg" alt="포기김치">
+          <span class="badge">10%</span>
+          <button class="cart" aria-label="장바구니"></button>
+        </div>
+        <h2>포기김치(10kg)</h2>
+        <div class="price">
+          <b>10%</b> 65,700원
+          <del>73,000원</del>
+        </div>
+      </article>
+
+      <!-- 상품 5 -->
+      <article class="product-card">
+        <div class="photo">
+          <img src="img/01_banchan/banchan5.jpg" alt="총각김치">
+          <button class="cart" aria-label="장바구니"></button>
+        </div>
+        <h2>(김장)총각김치(3kg)</h2>
+        <div class="price">29,700원</div>
+      </article>
+
+      <!-- 상품 6 -->
+      <article class="product-card">
+        <div class="photo">
+          <img src="img/01_banchan/banchan6.jpg" alt="백김치">
+          <button class="cart" aria-label="장바구니"></button>
+        </div>
+        <h2>백김치(유기농/2kg)</h2>
+        <div class="price">18,100원</div>
+      </article>
+
+      <!-- 상품 7 -->
+      <article class="product-card">
+        <div class="photo">
+          <img src="img/01_banchan/banchan7.jpg" alt="맛김치">
+          <button class="cart" aria-label="장바구니"></button>
+        </div>
+        <h2>맛김치(500g)</h2>
+        <div class="price">4,500원</div>
+      </article>
+
+      <!-- 상품 8 -->
+      <article class="product-card">
+        <div class="photo">
+          <img src="img/01_banchan/banchan8.jpg" alt="총각김치">
+          <button class="cart" aria-label="장바구니"></button>
+        </div>
+        <h2>총각김치(1kg)</h2>
+        <div class="price">10,300원</div>
+      </article>
+
+    </section>
+
   </main>
-
-  <script>
-    fetch("https://dino-21.github.io/zipbanchan/json/01_banchan.json")
-      .then(res => res.json())
-      .then(data => {
-        const box = document.querySelector(".banchan");
-
-        data.forEach(item => {
-          box.innerHTML += `
-            <a href="#">
-              <div class="product-card">
-                <img src="${item.main_img}" alt="${item.name}">
-                <h4>${item.name}</h4>
-                <p>${item.description}</p>
-                <h5>${item.price}원</h5>
-              </div>
-            </a>
-          `;
-        });
-      });
-  </script>
 
 </body>
 
